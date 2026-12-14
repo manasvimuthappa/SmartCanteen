@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🍔 Smart Canteen</div>
+
+    <div>
+        <a href="/menu"><button class="btn">Menu</button></a>
+        <a href="/cart"><button class="btn">Cart</button></a>
+    </div>
+</nav>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Checkout</h1>
+
+        <h2>Select Payment Method</h2>
+
+        <form action="/place-order" method="POST">
+
+            <label>
+                <input type="radio"
+                       name="payment"
+                       value="Cash"
+                       required>
+                Cash On Pickup
+            </label>
+
+            <br><br>
+
+            <label>
+                <input type="radio"
+                       name="payment"
+                       value="Online">
+                Online Payment
+            </label>
+
+            <br><br>
+
+            <button type="submit" class="btn">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

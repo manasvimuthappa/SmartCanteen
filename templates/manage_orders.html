@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Orders</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🍔 Smart Canteen Admin</div>
+
+    <div>
+        <a href="/manage-menu"><button class="btn">Menu</button></a>
+        <a href="/manage-orders"><button class="btn">Orders</button></a>
+        <a href="/analytics"><button class="btn">Analytics</button></a>
+        <a href="/logout"><button class="btn">Logout</button></a>
+    </div>
+</nav>
+
+<section class="page-title">
+    <h1>Manage Orders</h1>
+</section>
+
+<div class="food-grid">
+
+{% for o in orders %}
+
+<div class="food-card">
+    <div class="food-content">
+
+        <!-- ORDER ID -->
+        <h2>Order #{{ o[0] }}</h2>
+
+        <!-- STUDENT -->
+        <p>Student ID: {{ o[1] }}</p>
+
+        <!-- TOTAL -->
+        <p>Total: ₹{{ o[2] }}</p>
+
+        <!-- STATUS -->
+        <p>
+            Status:
+            {% if o[3] == 'Pending' %}
+                <span style="color:orange;font-weight:bold;">Pending</span>
+            {% else %}
+                <span style="color:lightgreen;font-weight:bold;">Completed</span>
+            {% endif %}
+        </p>
+
+        <!-- DATE -->
+        <p>Date: {{ o[4] }}</p>
+
+        <!-- PAYMENT -->
+        <p>Payment: {{ o[5] }}</p>
+
+        <!-- ACTION BUTTON -->
+        {% if o[3] == 'Pending' %}
+        <a href="/complete-order/{{ o[0] }}">
+            <button class="btn">Mark Completed</button>
+        </a>
+        {% else %}
+            <button class="btn" disabled style="opacity:0.5;">Completed</button>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

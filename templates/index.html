@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Canteen</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="page-title">
+    <h1>Smart Canteen System</h1>
+    <p>Choose Login Type</p>
+</div>
+
+<div style="text-align:center; margin-top:50px;">
+
+    <!-- Student Login -->
+    <a href="/login">
+        <button class="btn">Student Login</button>
+    </a>
+
+    <!-- Admin Login -->
+    <a href="/admin-login">
+        <button class="btn">Admin Login</button>
+    </a>
+
+</div>
+
+</body>
+</html>

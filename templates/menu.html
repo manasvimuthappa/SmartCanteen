@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Menu</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🍔 Smart Canteen
+    </div>
+
+    <div>
+
+        <a href="/dashboard">
+            <button class="btn">Dashboard</button>
+        </a>
+
+        <a href="/cart">
+            <button class="btn">Cart</button>
+        </a>
+
+        <a href="/logout">
+            <button class="btn">Logout</button>
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="page-title">
+
+    <h1>Explore Our Menu</h1>
+
+    <p>
+        Fresh Food • Fast Pickup • QR Ordering
+    </p>
+
+</div>
+
+<div class="search-box">
+
+    <input
+    type="text"
+    placeholder="🔍 Search food items...">
+
+</div>
+
+<div class="food-grid">
+
+{% for food in foods %}
+
+<div class="food-card">
+
+    {% if food[6] %}
+
+    <img
+    class="food-image"
+    src="{{ url_for('static', filename='images/' + food[6]) }}"
+    alt="{{ food[1] }}">
+
+    {% else %}
+
+    <img
+    class="food-image"
+    src="{{ url_for('static', filename='images/default_food.jpeg') }}"
+    alt="Food">
+
+    {% endif %}
+
+    <div class="food-content">
+
+        <h2>{{ food[1] }}</h2>
+
+        <p class="price">
+            ₹{{ food[2] }}
+        </p>
+
+        <p class="category">
+            {{ food[3] }}
+        </p>
+
+        <p class="stock">
+            Stock Available:
+            {{ food[4] }}
+        </p>
+
+        {% if food[5] == 'Unavailable' %}
+
+            <button class="btn" disabled>
+                Unavailable
+            </button>
+
+        {% else %}
+
+            <a href="/add-to-cart/{{ food[0] }}">
+                <button class="btn">
+                    Add To Cart
+                </button>
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

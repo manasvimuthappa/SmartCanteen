@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analytics</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🍔 Smart Canteen Admin</div>
+
+    <div>
+        <a href="/manage-menu"><button class="btn">Manage Menu</button></a>
+        <a href="/manage-orders"><button class="btn">Orders</button></a>
+        <a href="/analytics"><button class="btn">Analytics</button></a>
+        <a href="/logout"><button class="btn">Logout</button></a>
+    </div>
+</nav>
+
+<section class="page-title">
+    <h1>Analytics Dashboard</h1>
+</section>
+
+<div class="food-grid">
+
+    <!-- TOTAL ORDERS -->
+    <div class="food-card">
+        <div class="food-content">
+            <h2>Total Orders</h2>
+
+            <p style="font-size:24px;">
+                {{ total_orders if total_orders is not none else 0 }}
+            </p>
+
+        </div>
+    </div>
+
+    <!-- TOTAL SALES -->
+    <div class="food-card">
+        <div class="food-content">
+            <h2>Total Sales</h2>
+
+            <p style="font-size:24px;">
+                ₹{{ total_sales if total_sales is not none else 0 }}
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

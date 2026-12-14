@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🍔 Smart Canteen
+    </div>
+
+    <div>
+        <a href="/menu">
+            <button class="btn">Menu</button>
+        </a>
+
+        <a href="/dashboard">
+            <button class="btn">Dashboard</button>
+        </a>
+    </div>
+
+</nav>
+
+<div class="page-title">
+
+    <h1>🛒 My Cart</h1>
+
+    <p>Review your selected items</p>
+
+</div>
+
+<div class="food-grid">
+
+{% for item in items %}
+
+<div class="food-card">
+
+    <div class="food-content">
+
+        <h2>{{ item[1] }}</h2>
+
+        <p class="price">
+            ₹{{ item[2] }}
+        </p>
+
+        <p class="category">
+            Quantity : {{ item[3] }}
+        </p>
+
+        <p class="stock">
+            Subtotal : ₹{{ item[4] }}
+        </p>
+
+        <a href="/remove-cart/{{ item[0] }}">
+            <button class="btn">
+                Remove Item
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div style="
+text-align:center;
+margin:40px;
+">
+
+    <h2 style="
+    color:#FC8019;
+    margin-bottom:20px;
+    ">
+        Total : ₹{{ total }}
+    </h2>
+
+    <a href="/checkout">
+
+        <button class="btn"
+        style="
+        width:220px;
+        height:55px;
+        font-size:18px;
+        ">
+            Proceed To Checkout
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+</html>

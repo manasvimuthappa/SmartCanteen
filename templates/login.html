@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen - Login</title>
+    <style>
+        :root {
+            --primary: #FC8019;
+            --secondary: #FF5200;
+            --bg: #0F172A;
+            --card: #1E293B;
+            --input: #0B1736;
+            --text: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .auth-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-card {
+            width: 450px;
+            background: var(--card);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.5);
+            text-align: center;
+        }
+
+        .auth-card h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .auth-card h2 {
+            margin-bottom: 25px;
+            color: var(--text);
+        }
+
+        .auth-card form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .auth-card input,
+        .auth-card select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--input);
+            color: white;
+            font-size: 16px;
+        }
+
+        .auth-card input:focus,
+        .auth-card select:focus {
+            outline: none;
+            border: 1px solid var(--primary);
+        }
+
+        .auth-btn {
+            background: linear-gradient(135deg, #FC8019, #FF5200);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Smart Canteen</h1>
+    <h2>Login</h2>
+
+    <form method="POST">
+        <select name="user_type">
+            <option value="student">Student Login</option>
+            <option value="admin">Admin Login</option>
+        </select>
+
+        <input type="text" name="username" placeholder="Email / Admin Username">
+        <input type="password" name="password" placeholder="Password">
+
+        <button class="auth-btn" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

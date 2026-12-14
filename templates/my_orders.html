@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Orders</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="page-title">
+
+<h1>My Orders</h1>
+
+</div>
+
+{% for order in orders %}
+
+<div class="food-card">
+
+<div class="food-content">
+
+<h2>Order #{{ order[0] }}</h2>
+
+<p>Total: ₹{{ order[1] }}</p>
+
+<p>Payment: {{ order[2] }}</p>
+
+<p>Status: {{ order[3] }}</p>
+
+<p>{{ order[4] }}</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

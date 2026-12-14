@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Menu</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🍔 Admin Panel</div>
+
+    <div>
+        <a href="/manage-menu"><button class="btn">Menu</button></a>
+        <a href="/manage-orders"><button class="btn">Orders</button></a>
+        <a href="/logout"><button class="btn">Logout</button></a>
+    </div>
+</nav>
+
+<div class="page-title">
+    <h1>Manage Menu</h1>
+</div>
+
+<!-- ADD FOOD FORM -->
+<div class="food-card">
+    <form method="POST" action="/add-food">
+        <input name="food_name" placeholder="Food Name">
+        <input name="price" placeholder="Price">
+        <input name="category" placeholder="Category">
+        <input name="stock" placeholder="Stock">
+        <input name="availability" placeholder="Available / Unavailable">
+
+        <button class="btn">Add Food</button>
+    </form>
+</div>
+
+<!-- MENU LIST -->
+{% for food in foods %}
+<div class="food-card">
+
+    <div class="food-content">
+        <h2>{{ food[1] }}</h2>
+        <p>₹{{ food[2] }}</p>
+        <p>{{ food[3] }}</p>
+        <p>Stock: {{ food[4] }}</p>
+        <p>Status: {{ food[5] }}</p>
+
+        <a href="/delete-food/{{ food[0] }}">
+            <button class="btn">Delete</button>
+        </a>
+
+        <a href="/toggle-food/{{ food[0] }}">
+            <button class="btn">Toggle</button>
+        </a>
+    </div>
+
+</div>
+{% endfor %}
+
+</body>
+</html>

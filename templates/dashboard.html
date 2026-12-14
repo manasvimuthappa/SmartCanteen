@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div style="text-align:center;padding:100px;">
+
+<h1>Welcome to Smart Canteen</h1>
+
+<br>
+
+<a href="/menu">
+<button class="btn">
+Order Food
+</button>
+</a>
+
+<a href="/my-orders">
+<button class="btn">
+My Orders
+</button>
+</a>
+
+<a href="/logout">
+<button class="btn">
+Logout
+</button>
+</a>
+
+
+</div>
+
+</body>
+</html>
